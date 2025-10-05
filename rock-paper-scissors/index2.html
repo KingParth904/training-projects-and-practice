@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+    <p> This is Youtube Subscribe Button</p>
+    <button onclick = "onClick()" class="js-button-subscribe">  be </button>
+    <input class="js-input" placeholder="This is textbox" onkeydown="console.log(event.key); if(event.key === 'Enter'){
+        calculate();
+    }">
+    <button class="js-button-calculate" onclick="calculate()"> Submit</button>
+    <script>
+        function onClick(){
+            const buttonElement = document.querySelector('.js-button-subscribe');
+            if(buttonElement.innerHTML === 'Subscribe'){
+                buttonElement.innerHTML = 'Subscribed'
+            }
+            else{
+                buttonElement.innerHTML = 'Subscribe'
+            }
+        }
+        function calculate(){
+            const inputele = document.querySelector(".js-input").value;
+            let cost = Number(inputele);
+            if(cost <40){
+                cost  = cost +40;
+            }
+
+            const div = document.createElement("div");
+            div.innerHTML = cost;
+            document.body.append(div);
+        }
+    </script>
+</body>
+</html>
